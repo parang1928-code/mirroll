@@ -1,11 +1,13 @@
 {
   "name": "mirroll",
   "version": "1.0.0",
-  "description": "What does this codebase value? One line per file, colored by what it cares about.",
-  "bin": { "mirroll": "cli/mirroll.js" },
-  "files": ["cli"],
-  "engines": { "node": ">=16" },
+  "description": "Find the core of any codebase: core files, core elements, principles with evidence, and its shape.",
+  "type": "module",
+  "bin": { "mirroll": "cli/mirroll.mjs" },
+  "files": ["cli", "core"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "keywords": ["architecture", "codebase", "pagerank", "dependency-graph", "code-analysis", "cli"],
   "license": "MIT",
-  "author": "Junik Park",
-  "repository": "github:parang1928-code/mirroll"
+  "author": "Junik Park"
 }

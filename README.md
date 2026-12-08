@@ -1,43 +1,68 @@
 # Mirroll
 
-**Your camera roll knows what you value.** https://parang1928-code.github.io/mirroll/
+**A mirror for what matters.** https://parang1928-code.github.io/mirroll
 
-Reads your ~100 most recent photos and shows which human values they keep returning to. Photos never leave your device: the model runs in the browser, and anything that looks like an ID, card, document or screenshot is excluded before analysis.
+Mirroll has two mirrors. One looks at your camera roll and shows what you value. The other looks at a codebase and shows its core.
 
-## mirroll for code: what does your codebase value?
+## The core of any codebase
 
-```
-npx github:parang1928-code/mirroll
-```
-
-Every file is scored against eight values by what its lines actually do, and drawn as one line in `mirroll.svg`:
-
-| Value | What counts |
-| --- | --- |
-| Reliability | tests, assertions, error handling, retries |
-| Clarity | comments, docs, types |
-| Security | auth, validation, hashing, rate limits |
-| Speed | caching, memoization, concurrency, streaming |
-| Craft | styles, components, accessibility, motion |
-| Reach | i18n, locales, time zones |
-| Data | schemas, migrations, queries |
-| Automation | CI, scripts, Docker, infrastructure |
+<p align="center"><img src="https://parang1928-code.github.io/mirroll/preact.svg" alt="The core of preactjs/preact: component.js, create-element.js and diff/index.js. Shape: Constellation. Principle: a virtual tree and a diff." width="720"></p>
 
 ```
-mirroll  8 files in leakproof
-
-  ┃┃┃┃┃┃┃┃
-
-  This codebase values Security and Automation.
-  It guards the door before it opens it.
+npx github:parang1928-code/mirroll expressjs/express      # any public repo
+npx github:parang1928-code/mirroll                        # or the folder you are in
 ```
 
-Put the picture in your README:
+You can also paste a repo into the site. It runs entirely in your browser.
+
+It reports four things, and each one comes with evidence you can click:
+
+- **Core files**, where the work actually happens.
+- **Ground**: the files everything stands on (utils, constants, types, errors) that are not the engine.
+- **Core elements**: the functions and classes defined in the core that the rest of the code reaches for most.
+- **Principles**: the architectural ideas the code itself proves, for example middleware chains, a virtual tree and a diff, dependency injection, schemas that parse, or swappable adapters. Each one cites a file and a line. If no pattern clearly dominates, Mirroll says so rather than guessing.
+
+It also gives the codebase a **shape**: **Sun** (one file holds the system in orbit), **Binary**, **Constellation**, **Tower** (layers on layers) or **Nebula** (loose and spread out).
+
+### How it finds the core
+
+1. **Graph.** Every `import`, `require`, `export … from` and Python `from … import` between files in the repo becomes an edge. Relative imports, index files and Python packages are resolved.
+2. **Gravity.** PageRank asks what the code leans on, and betweenness asks where the traffic passes through. Either one alone fails in a predictable way. PageRank crowns `utils.js` and `constants.js`. Betweenness crowns thin glue files. Their geometric mean, scaled by how much code a file holds, finds the engine room. Files that only re-export are damped, and helper-shaped files become *ground*.
+3. **Cut.** The core is the head of the ranking up to the sharpest drop, never more than half the files.
+4. **Elements and principles.** Comments and strings are stripped. Then names defined in the core are counted across the rest of the code, and 17 pattern detectors look for evidence, weighted by where it occurs.
+
+Checked against real repos:
+
+| Repo | Core | Shape | Principle |
+| --- | --- | --- | --- |
+| preactjs/preact | `src/component.js`, `src/create-element.js`, `src/diff/index.js` | Constellation | A virtual tree and a diff |
+| vuejs/core | `runtime-core/src/component.ts`, `vnode.ts`, `renderer.ts` | Tower | A virtual tree and a diff |
+| colinhacks/zod | `v4/core/schemas.ts`, `checks.ts`, `core.ts` | Tower | Schemas that parse, not just check |
+| psf/requests | `models.py`, `sessions.py` | Sun | Sessions that remember |
+| pallets/click | `core.py`, `_winconsole.py` | Sun | Commands from declarations |
+| pallets/flask | `sansio/app.py`, `app.py` | Tower | Registration by decorator |
+| fastapi/fastapi | `openapi/models.py`, `routing.py`, `params.py`, `applications.py` | Tower | Async all the way down, then dependency injection |
+| axios/axios | `core/AxiosHeaders.js`, `adapters/http.js`, `axios.js` | Tower | Swappable adapters |
+
+The engine is [`core/core.mjs`](core/core.mjs): pure, no dependencies, and the same file runs in the CLI and the browser. It handles JavaScript, TypeScript and Python.
+
+```
+node --test
+npx github:parang1928-code/mirroll --json      # the full analysis, for your own tools
+```
+
+Put the card in your README:
 
 ```md
-![What this codebase values](./mirroll.svg)
+![The core of this repo](./mirroll.svg)
 ```
 
-Options: `--svg path` to choose where the picture goes, `--no-svg`, `--json`. Zero dependencies, nothing leaves your machine.
+## Your camera roll
+
+Choose photos from across the years. Mirroll reads each scene with a small vision model (MobileCLIP, through transformers.js) and measures how close it sits to ten human values, such as connection, care, awe, growth and beauty. It returns a three-letter type and a name, for example **CAG**, *Wide Hearth*.
+
+- **Nothing leaves your phone.** The model runs in the browser.
+- Photos that look like IDs, cards, documents or private moments are excluded before analysis.
+- Photos are sampled evenly across their capture dates, and near-duplicates (the same scene shot ten times) are set aside, so one afternoon cannot dominate.
 
 MIT · made by Junik Park
