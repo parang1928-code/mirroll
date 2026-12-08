@@ -53,7 +53,7 @@ export const VALUES = [
     id: 'curiosity', color: '#36B37E',
     ko: { name: '호기심', line: '알고 싶은 것을 모으고 기억하려 합니다.' },
     en: { name: 'Curiosity', line: 'You collect what you want to know and remember.' },
-    prompts: ['a screenshot of a phone screen with text', 'a page of a book or document', 'a chart or diagram', 'a screenshot of a chat conversation', 'a photo of a sign or information board'],
+    prompts: ['a page of an open book', 'a chart or diagram', 'a museum exhibit', 'a photo of a sign or information board', 'a science experiment or gadget'],
   },
   {
     id: 'comfort', color: '#A99BE0',
@@ -61,4 +61,19 @@ export const VALUES = [
     en: { name: 'Comfort', line: 'A calm routine and your own space keep you whole.' },
     prompts: ['a cozy bedroom', 'a living room at home', 'a quiet window with sunlight', 'a person relaxing on a sofa', 'a home kitchen'],
   },
+];
+
+// Photos that may be private and should be left out before analysis.
+// The page excludes them automatically; the person can put any of them back.
+export const FLAGS = [
+  'a photo of an identification card',
+  'a photo of a passport',
+  'a photo of a credit card or bank card',
+  'a paper document with printed text',
+  'a printed receipt',
+  'a screenshot of chat messages on a phone',
+  'a screenshot of a phone screen',
+  'a screenshot of a computer screen',
+  'a QR code or barcode',
+  'a medical prescription or hospital paper',
 ];
