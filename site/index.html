@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mirroll · 사진으로 당신의 가치를 찾아드립니다</title>
-<meta name="description" content="최근 사진 100장으로, 당신이 실제로 무엇에 마음을 두는지 보여드립니다. 사진은 기기 밖으로 나가지 않습니다.">
-<meta property="og:title" content="Mirroll · 사진으로 당신의 가치를 찾아드립니다">
-<meta property="og:description" content="말보다 사진첩이 정확합니다. 사진은 기기 밖으로 나가지 않습니다.">
+<title>Mirroll · your camera roll is a mirror</title>
+<meta name="description" content="A mirror for what matters. Your camera roll shows what you truly value; a codebase shows its core. Everything runs on your device.">
+<meta property="og:title" content="Mirroll · a mirror for what matters">
+<meta property="og:description" content="Your photos show what you value. Your code shows its core. Nothing leaves your device.">
+<meta property="og:image" content="https://parang1928-code.github.io/mirroll/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#131210">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 <style>
 :root{
   --bg:#131210; --paper:#EDE9E2; --mute:#9A948A; --dim:#5E5951; --line:#2A2824; --off:#3A3732;
-  --serif:"Noto Serif KR", serif; --sans:"Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --serif:"Pretendard Variable", Pretendard, system-ui, sans-serif; --sans:"Pretendard Variable", Pretendard, system-ui, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all}
@@ -31,20 +33,26 @@ header b{color:var(--paper);font-weight:700;font-size:15px;letter-spacing:.01em}
 section{display:none}section.on{display:block}
 
 /* the strip: one vertical line per photo */
-.strip{display:block;width:100%;height:120px;margin:34px 0 30px}
-h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,7.6vw,42px);line-height:1.3;letter-spacing:-.02em}
-.lead{margin-top:16px;font-size:17px;line-height:1.7;color:#D6D0C6}
+.light{position:relative;height:min(30svh,250px);margin:26px -24px 0;isolation:isolate}
+.light.refl{height:min(15svh,125px);margin:0 -24px 10px;transform:scaleY(-1);opacity:.55;-webkit-mask-image:linear-gradient(to top,#000,transparent 85%);mask-image:linear-gradient(to top,#000,transparent 85%);filter:blur(1.5px)}
+.horizon{height:1px;margin:0 -24px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+.light .strip{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:screen}
+.light .b2{filter:blur(30px) saturate(2.2);opacity:.75}
+.light .b1{filter:blur(6px) saturate(1.8);opacity:.6}
+header b{font-size:17px;letter-spacing:-.03em;font-weight:800}
+h1{font-weight:800;font-size:clamp(28px,7.4vw,38px);line-height:1.2;letter-spacing:-.035em;text-align:center}
+.lead{margin-top:10px;font-size:14px;line-height:1.6;color:var(--mute);text-align:center}
 dl{margin-top:26px;border-top:1px solid var(--line)}
 dl div{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6}
 dt{color:var(--mute)}dd{color:#D6D0C6}
-.cta{margin-top:26px;display:block;width:100%;text-align:center;background:var(--paper);color:var(--bg);font-weight:700;font-size:16.5px;padding:17px;border-radius:10px}
+.cta{margin-top:22px;border-radius:999px!important;display:block;width:100%;text-align:center;background:var(--paper);color:var(--bg);font-weight:700;font-size:16.5px;padding:17px;border-radius:10px}
 .cta[disabled]{opacity:.4;cursor:default}
-.hint{margin-top:12px;font-size:13px;line-height:1.6;color:var(--mute)}
+.hint{margin-top:12px;font-size:12px;line-height:1.6;color:var(--dim);text-align:center}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 
 /* reading */
 .stage{margin-top:6px;font-size:13px;color:var(--mute)}
-h2{font-family:var(--serif);font-weight:700;font-size:clamp(24px,6.4vw,32px);line-height:1.35;letter-spacing:-.015em;margin-top:6px}
+h2{font-weight:800;letter-spacing:-.03em;font-size:clamp(24px,6.4vw,32px);line-height:1.35;letter-spacing:-.015em;margin-top:6px}
 .sub{margin-top:10px;font-size:15px;line-height:1.65;color:#D6D0C6}
 
 /* review */
@@ -57,6 +65,11 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(24px,6.4vw,32px);lin
 .count{margin-top:14px;font-size:14px;color:var(--mute)}
 .count b{color:var(--paper);font-weight:600}
 
+.code{text-align:center;margin-top:4px;font-family:var(--sans);font-weight:900;font-size:clamp(64px,22vw,96px);letter-spacing:.02em;line-height:1}
+.code span{text-shadow:0 0 28px currentColor}
+.tname{text-align:center;margin-top:8px;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--paper)}
+#res .stage{text-align:center}
+#headline{font-size:15px;font-weight:500;color:var(--mute);margin-top:10px;text-align:center;letter-spacing:0}
 /* result */
 .bands{display:flex;width:100%;height:14px;margin-top:22px;gap:2px}
 .bands i{display:block;height:100%}
@@ -81,6 +94,47 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(24px,6.4vw,32px);lin
 .handoff .qr{margin:16px 0 12px;background:var(--paper);padding:12px;border-radius:8px}
 .handoff .qr svg{display:block;width:100%;height:auto}
 .handoff small{display:block;font-size:12px;color:var(--mute);word-break:break-all}
+/* the code mirror */
+.repo{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.repo label{display:block;font-size:14px;font-weight:700;color:var(--paper);text-align:center}
+.rf{display:flex;margin-top:12px;border:1px solid var(--off);border-radius:999px;overflow:hidden;background:#1A1917}
+.rf:focus-within{border-color:var(--paper)}
+.rf input{flex:1;min-width:0;background:none;border:0;color:var(--paper);font:500 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:14px 18px;outline:none}
+.rf input::placeholder{color:var(--dim)}
+.rf button{padding:0 20px;font-weight:700;font-size:14.5px;color:var(--bg);background:var(--paper)}
+.rh{margin-top:9px;font-size:12px;line-height:1.6;color:var(--dim);text-align:center}
+.rh.err{color:#FF6A7E}
+.rex{margin-top:8px;font-size:12.5px;color:var(--dim);text-align:center}
+.rex button{color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:2px 3px;font-size:12.5px}
+.cname{margin-top:4px;font-size:clamp(22px,6vw,30px);word-break:break-all}.cname a{text-decoration:none}
+.cmeta{margin-top:6px;font-size:13px;color:var(--mute)}
+.shape{margin-top:26px;text-align:center}
+.shape span{display:block;font-size:13px;color:var(--mute)}
+.shape b{display:block;margin-top:2px;font-size:clamp(46px,14vw,64px);font-weight:850;letter-spacing:-.04em;line-height:1.05;text-shadow:0 0 34px rgba(255,255,255,.35)}
+.shape p{margin-top:8px;font-size:15px;color:#D6D0C6}
+#codeRes h3{margin-top:34px;font-size:13px;font-weight:600;color:var(--mute)}
+.files{list-style:none;margin-top:10px;border-top:1px solid var(--line)}
+.files li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.files a{font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--paper);text-decoration:none;word-break:break-all}
+.files a:hover{text-decoration:underline}
+.files small{font-size:12.5px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.files.ground a{font-weight:500;color:#CFC9BF}
+.csum{margin-top:12px;font-size:14px;line-height:1.6;color:#D6D0C6}
+.cgl{margin-top:4px;font-size:13px;color:var(--dim)}
+.prin{margin-top:12px;padding:16px 0;border-top:1px solid var(--line)}
+.prin b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.prin p{margin-top:6px;font-size:14.5px;line-height:1.6;color:#D6D0C6}
+.prin a{display:block;margin-top:10px;text-decoration:none;border-left:2px solid var(--off);padding:4px 0 4px 12px}
+.prin a code{display:block;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--paper);white-space:pre-wrap;word-break:break-all}
+.prin a small{display:block;margin-top:2px;font-size:12px;color:var(--mute)}
+.prin a:hover{border-color:var(--paper)}
+.chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font:500 13.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:8px 11px;border:1px solid var(--off);border-radius:999px;text-decoration:none;color:var(--paper)}
+.chips a small{color:var(--mute);margin-left:5px;font-family:var(--sans)}
+.chips a:hover{border-color:var(--paper)}
+.cardimg{display:block;width:100%;margin-top:34px;border-radius:12px;border:1px solid var(--line)}
+.cli{margin-top:22px;font-size:13px;color:var(--mute);text-align:center;line-height:1.9}
+.cli code{display:inline-block;margin-left:6px;font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--paper);background:#1E1D1A;border-radius:6px;padding:3px 8px;user-select:all;word-break:break-all}
 footer{margin-top:auto;padding-top:36px;font-size:12px;color:var(--dim);line-height:1.7}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -88,20 +142,21 @@ footer{margin-top:auto;padding-top:36px;font-size:12px;color:var(--dim);line-hei
 <body>
 <div class="page" id="page">
   <div class="main">
-    <header><b>Mirroll</b><button class="lang" id="lang">EN</button></header>
-    <canvas class="strip" id="strip" aria-hidden="true"></canvas>
+    <header><b id="brand">Mirroll</b><button class="lang" id="lang">한국어</button></header>
+    <div class="light" aria-hidden="true"><canvas class="strip b2" id="glow2"></canvas><canvas class="strip b1" id="glow1"></canvas><canvas class="strip" id="strip"></canvas></div><div class="horizon" aria-hidden="true"></div><div class="light refl" aria-hidden="true"><canvas class="strip b2" id="rglow"></canvas><canvas class="strip" id="rstrip"></canvas></div>
 
     <section id="intro" class="on">
       <h1 data-t="h1"></h1>
       <p class="lead" data-t="lead"></p>
-      <dl>
-        <div><dt data-t="k1"></dt><dd data-t="v1"></dd></div>
-        <div><dt data-t="k2"></dt><dd data-t="v2"></dd></div>
-        <div><dt data-t="k3"></dt><dd data-t="v3"></dd></div>
-      </dl>
       <label class="cta" for="pick" tabindex="0" data-t="cta"></label>
       <input type="file" id="pick" accept="image/*" multiple>
       <p class="hint" data-t="hint"></p>
+      <form class="repo" id="repoForm" autocomplete="off">
+        <label for="repo" data-t="repoL"></label>
+        <div class="rf"><input id="repo" name="repo" placeholder="owner/repo" spellcheck="false" autocapitalize="off" inputmode="url" aria-describedby="repoHint"><button type="submit" data-t="repoGo"></button></div>
+        <p class="rh" id="repoHint" data-t="repoH"></p>
+        <p class="rex"><span data-t="repoTry"></span> <button type="button" data-r="preactjs/preact">preact</button> <button type="button" data-r="pallets/flask">flask</button> <button type="button" data-r="axios/axios">axios</button> <button type="button" data-r="colinhacks/zod">zod</button></p>
+      </form>
     </section>
 
     <section id="read" aria-live="polite">
@@ -121,6 +176,7 @@ footer{margin-top:auto;padding-top:36px;font-size:12px;color:var(--dim);line-hei
 
     <section id="res">
       <p class="stage" data-t="s3"></p>
+      <p class="code" id="code"></p><p class="tname" id="tname"></p>
       <h2 id="headline"></h2>
       <div class="bands" id="bands"></div>
       <ul class="legend" id="legend"></ul>
@@ -130,6 +186,25 @@ footer{margin-top:auto;padding-top:36px;font-size:12px;color:var(--dim);line-hei
       <button class="cta" id="share" data-t="share"></button>
     </section>
 
+    <section id="codeRes" aria-live="polite">
+      <p class="stage" data-t="cStage"></p>
+      <h2 class="cname"><a id="cName" target="_blank" rel="noopener"></a></h2>
+      <p class="cmeta" id="cMeta"></p>
+      <div class="shape"><span data-t="cShape"></span><b id="cShapeN"></b><p id="cShapeL"></p></div>
+      <h3 data-t="cCore"></h3>
+      <ol class="files" id="cCoreL"></ol>
+      <p class="csum" id="cSum"></p>
+      <h3 data-t="cPrin"></h3>
+      <div id="cPrinL"></div>
+      <h3 data-t="cEl"></h3>
+      <p class="chips" id="cElL"></p>
+      <div id="cGroundW"><h3 data-t="cGround"></h3><p class="cgl" data-t="cGroundL"></p><ol class="files ground" id="cGroundL"></ol></div>
+      <img class="cardimg" id="cCard" alt="">
+      <div class="row"><button class="ghost" id="cSave" data-t="save"></button><button class="ghost" id="cLink" data-t="cCopy"></button></div>
+      <button class="cta" id="cAgain" data-t="cAgain"></button>
+      <p class="cli"><span data-t="cCli"></span><code id="cCmd"></code></p>
+      <p class="note" data-t="cHow"></p>
+    </section>
     <footer data-t="foot"></footer>
   </div>
 
@@ -140,51 +215,69 @@ footer{margin-top:auto;padding-top:36px;font-size:12px;color:var(--dim);line-hei
   </aside>
 </div>
 
+<script type="module" src="repo.mjs"></script>
 <script type="module">
 import { AutoProcessor, CLIPVisionModelWithProjection, RawImage, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 env.allowLocalModels = false;
 
 const T = {
   ko: {
-    h1:'사진으로 당신의<br>가치를 찾아드립니다.',
-    lead:'사람은 무엇에 마음을 두는지 말로는 잘 설명하지 못합니다. 그러나 무엇을 찍어 왔는지는 정확히 남아 있습니다.',
+    h1:'사진첩은<br>당신을 비추는 거울입니다.',
+    lead:'당신이 진짜 소중히 여기는 것을 비춰줍니다 · 1분 · 사진은 폰 밖으로 나가지 않습니다',
     k1:'방법', v1:'최근 사진 약 100장의 장면을 하나씩 읽고, 어떤 가치에 가까운지 비중을 계산합니다.',
     k2:'개인정보', v2:'사진은 기기 밖으로 나가지 않습니다. 신분증·카드·문서·화면 캡처로 보이는 사진은 분석 전에 자동으로 뺍니다.',
     k3:'소요', v3:'약 1분. 처음 한 번은 분석 도구를 내려받습니다.',
-    cta:'사진첩 열기',
-    hint:'사진 선택 화면에서 가장 최근 사진을 길게 누른 채 위아래로 쓸면 한 번에 100장을 고를 수 있습니다.',
+    cta:'거울 들여다보기',
+    hint:'여러 달, 여러 해의 사진을 섞어 고를수록 더 정확합니다. 길게 누른 채 쓸어내리면 한 번에 골라져요.', fetching:'사진을 가져오는 중…',
     s1:'1단계 · 읽기', readh:'사진을 읽고 있습니다', loading:'분석 도구를 준비하는 중입니다', reading:(i,n)=>`${n}장 중 ${i}장`,
     s2:'2단계 · 확인', revh:'빼고 싶은 사진을 누르세요', revp:'민감해 보이는 사진은 이미 뺐습니다. 다시 누르면 포함됩니다.',
     count:(a,b)=>`분석에 쓸 사진 <b>${a}장</b> · 제외 ${b}장`, out:'제외', go:'결과 보기',
     s3:'결과', headline:(a,b)=>`당신은 <span style="color:${a.color}">${josa(a.ko.name,'과','와')}</span><br><span style="color:${b.color}">${josa(b.ko.name,'을','를')}</span> 소중히 여기는 사람입니다.`,
     note:(n,m,v)=>`사진 ${n}장 중 ${m}장에서 ${josa(v,'이','가')} 가장 뚜렷했습니다. 위의 띠는 사진 한 장이 선 하나입니다. 모든 계산은 이 기기 안에서만 이루어졌습니다.`,
     save:'이미지 저장', again:'다시 하기', share:'친구에게 보내기',
-    few:'사진이 너무 적습니다. 20장 이상 골라주세요.', fail:'이 기기에서 분석 도구를 불러오지 못했습니다. 최신 크롬이나 사파리에서 다시 열어주세요.',
+    few:'사진이 너무 적습니다. 20장 이상 골라주세요.', similar:'비슷함', fail:'이 기기에서 분석 도구를 불러오지 못했습니다. 최신 크롬이나 사파리에서 다시 열어주세요.',
     foot:'Mirroll · 사진은 이 기기 안에서만 처리되며 저장하거나 학습에 쓰지 않습니다.<br>made by Junik Park',
     hand:'이 분석은 휴대폰 사진첩으로 해야 정확합니다. 휴대폰 카메라로 아래 코드를 비추면 바로 열립니다.',
     shareText:'사진첩으로 내가 뭘 소중히 여기는지 봤어. 사진은 폰 밖으로 안 나감', card:'사진첩이 말해준 나',
+    repoL:'코드도 비춰볼 수 있습니다', repoGo:'비추기', repoH:'공개 GitHub 저장소의 핵심 파일, 핵심 요소, 설계 원리를 찾아줍니다. 코드는 이 브라우저 안에서만 분석합니다.', repoTry:'예시:',
+    cStage:'핵심', cShape:'구조', cCore:'핵심 파일 · 실제로 일이 일어나는 곳', cPrin:'핵심 원리 · 코드에서 찾은 근거와 함께', cEl:'핵심 요소 · 다른 파일들이 가장 많이 부르는 이름', cGround:'지반', cGroundL:'모두가 딛고 서 있지만, 엔진은 아닌 파일',
+    cCopy:'링크 복사', cCopied:'복사됨', cAgain:'다른 저장소 비추기', cCli:'내 컴퓨터에서:', cNone:'뚜렷한 설계 패턴 하나가 지배하지 않습니다.',
+    cHow:'방법: 파일 사이의 모든 import를 연결선으로 보고, PageRank(무엇에 기대는가)와 매개 중심성(어디로 흐름이 지나가는가)을 함께 계산해 엔진과 지반을 나눕니다. 원리는 코드에서 근거를 찾은 것만 보여줍니다. JavaScript, TypeScript, Python.',
+    cMeta:(f,l,ms)=>`파일 ${f}개 · ${l.toLocaleString()}줄 · ${(ms/1000).toFixed(1)}초`, cSum:(c,f,w,k)=>`파일 ${f}개 중 ${c}개가 전체 무게의 ${w}%를 차지합니다. 코드 양으로는 ${k}%입니다.`,
+    cUsed:(n)=>`${n}곳에서 씀`, cLines:(n)=>`${n}줄`, cMore:(n)=>`외 ${n}곳`,
+    rFetch:'파일 목록을 받는 중', rFiles:(i,n)=>`파일 ${n}개 중 ${i}개`, rRead:'코드를 읽고 있습니다', rStage:'읽기',
+    e404:'그 이름의 공개 저장소를 찾지 못했습니다. owner/repo 형식인지 확인해주세요.', eFormat:'owner/repo 형식이나 GitHub 주소를 넣어주세요.', eLimit:(m)=>`GitHub가 이 네트워크에 허용하는 시간당 조회 수를 다 썼습니다. 약 ${m}분 뒤에 다시 시도하거나, 아래 명령으로 내 컴퓨터에서 실행하세요.`, eNet:'GitHub에 연결하지 못했습니다. 잠시 뒤 다시 시도해주세요.',
   },
   en: {
-    h1:'Your camera roll<br>knows what you value.',
-    lead:'People struggle to say what they truly care about. What they chose to photograph is already on record.',
+    h1:'Your camera roll<br>is a mirror.',
+    lead:'It shows what you truly value · 1 minute · nothing leaves your phone',
     k1:'Method', v1:'We read the scenes in your ~100 most recent photos and measure how close each is to ten human values.',
     k2:'Privacy', v2:'Photos never leave your device. Anything that looks like an ID, card, document or screenshot is excluded before analysis.',
     k3:'Time', v3:'About a minute. The first run downloads the analysis model.',
-    cta:'Open my photos',
-    hint:'In the photo picker, press and hold your latest photo, then drag up or down to select about 100 at once.',
+    cta:'Look into the mirror',
+    hint:'Mix photos from different months and years for a truer reflection. Press and drag to select many at once.', fetching:'Bringing in your photos…',
     s1:'Step 1 · Reading', readh:'Reading your photos', loading:'Preparing the analysis model', reading:(i,n)=>`${i} of ${n}`,
     s2:'Step 2 · Review', revh:'Tap any photo you want to leave out', revp:'Photos that look private were already excluded. Tap again to include them.',
     count:(a,b)=>`<b>${a} photos</b> in the analysis · ${b} excluded`, out:'Excluded', go:'See my result',
     s3:'Result', headline:(a,b)=>`You value <span style="color:${a.color}">${a.en.name}</span><br>and <span style="color:${b.color}">${b.en.name}</span>.`,
     note:(n,m,v)=>`${v} was clearest in ${m} of your ${n} photos. In the strip above, each line is one photo. Everything was computed on this device.`,
     save:'Save image', again:'Start over', share:'Send to a friend',
-    few:'Too few photos. Please choose at least 20.', fail:'Could not load the analysis model on this device. Please try the latest Chrome or Safari.',
+    few:'Too few photos. Please choose at least 20.', similar:'Similar', fail:'Could not load the analysis model on this device. Please try the latest Chrome or Safari.',
     foot:'Mirroll · Photos are processed only on this device and are never stored or used for training.<br>made by Junik Park',
     hand:'This works best with the photos on your phone. Point your phone camera at this code to open it there.',
+    repoL:'It reflects code, too', repoGo:'Reflect', repoH:'Finds the core files, core elements and design principles of any public GitHub repo. The code is analysed inside this browser.', repoTry:'Try',
+    cStage:'The core of', cShape:'Shape', cCore:'Core files · where the work happens', cPrin:'Core principles · with evidence from the code', cEl:'Core elements · the names the rest of the code reaches for', cGround:'Ground', cGroundL:'What everything stands on, but not the engine',
+    cCopy:'Copy link', cCopied:'Copied', cAgain:'Reflect another repo', cCli:'On your machine:', cNone:'No single architectural pattern dominates.',
+    cHow:'How: every import between files becomes an edge. PageRank (what the code leans on) and betweenness (where the traffic passes) together separate the engine from the ground. Principles are shown only when the code itself provides the evidence. JavaScript, TypeScript and Python.',
+    cMeta:(f,l,ms)=>`${f} files · ${l.toLocaleString('en-US')} lines · ${(ms/1000).toFixed(1)}s`, cSum:(c,f,w,k)=>`${c} of ${f} files carry ${w}% of the weight with ${k}% of the code.`,
+    cUsed:(n)=>`used by ${n}`, cLines:(n)=>`${n} lines`, cMore:(n)=>`+${n} more`,
+    rFetch:'Fetching the file list', rFiles:(i,n)=>`${i} of ${n} files`, rRead:'Reading the code', rStage:'Reading',
+    e404:'No public repo by that name. Check that it is owner/repo.', eFormat:'Enter owner/repo or a GitHub link.', eLimit:(m)=>`GitHub's hourly limit for this network is used up. Try again in about ${m} min, or run it on your machine with the command below.`, eNet:'Could not reach GitHub. Please try again in a moment.',
     shareText:'My camera roll showed me what I value. Photos never leave your phone', card:'What my camera roll says',
   },
 };
-let lang = (navigator.language || 'ko').startsWith('ko') ? 'ko' : 'en';
+window.mirrollT = T;
+let lang = 'en';  // English by default for everyone; Korean is one tap away
 const $ = (id) => document.getElementById(id);
 const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28) ? w + a : w + b; };
 const url = location.href.split(/[?#]/)[0];
@@ -197,8 +290,9 @@ function applyLang(){
   if (state.photos.length) renderCount();
   if (state.result) renderResult();
 }
-$('lang').onclick = () => { lang = lang === 'ko' ? 'en' : 'ko'; applyLang(); };
-const show = (id) => ['intro','read','review','res'].forEach((s) => $(s).classList.toggle('on', s === id));
+$('lang').onclick = () => { lang = lang === 'ko' ? 'en' : 'ko'; applyLang(); dispatchEvent(new Event('mirroll:lang')); };
+const show = (id) => ['intro','read','review','res','codeRes'].forEach((s) => $(s).classList.toggle('on', s === id));
+window.mirrollShow = show; window.mirrollLang = () => lang;
 
 /* desktop: offer the phone */
 const desktop = matchMedia('(pointer:fine)').matches && innerWidth >= 900;
@@ -211,21 +305,42 @@ if (desktop) {
 const strip = $('strip'), sctx = strip.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lines = [];  // colors, one per photo
-const IDLE = ['#FF7A6B','#47B5D8','#F5B23E','#7C6CE6','#36B37E','#C24FB2','#2F5BD8','#F49AC1'];
+const IDLE = ['#FF2E63','#00B8FF','#FFB000','#7A3CFF','#00D68F','#FF3DCB','#2257FF','#FF6A00'];
 function sizeStrip(){ const r = devicePixelRatio || 1; strip.width = strip.clientWidth * r; strip.height = strip.clientHeight * r; }
 sizeStrip(); addEventListener('resize', sizeStrip);
-function drawStrip(ctx, W, H, cols, t, total){
+// glowing bars, like light leaking through a sound visualizer: one bar per photo
+function drawStrip(ctx, W, H, cols, t, total, amp = 1, heights = null){
   ctx.clearRect(0, 0, W, H);
-  const n = Math.max(total || cols.length, 1), w = W / n;
+  const n = Math.max(total || cols.length, 1), w = W / n, lw = Math.max(1.5, w * 0.5);
+  ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'round'; ctx.lineWidth = lw;  // no additive blending: colours stay saturated instead of bleaching to white
   cols.forEach((c, i) => {
-    const h = H * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(i * 1.7 + t)));
-    ctx.fillStyle = c; ctx.fillRect(Math.floor(i * w), (H - h) / 2, Math.max(1, w * 0.62), h);
+    const wave = 0.5 + 0.5 * Math.sin(i * 0.55 + t * 2.1) * Math.sin(i * 0.17 - t * 1.3);
+    const u = (i + 0.5) / n, bell = Math.exp(-(((u - 0.5) / 0.26) ** 2));   // brightest in the middle, like a source of light
+    const h = heights ? H * (0.05 + 0.9 * heights[i] * (0.97 + 0.03 * Math.sin(i * 0.9 + t * 2.4))) : H * (0.08 + 0.82 * bell * (0.35 + 0.65 * (amp * wave + (1 - amp) * (0.55 + 0.45 * Math.sin(i * 1.7)))));
+    ctx.globalAlpha = heights ? 0.6 + 0.4 * heights[i] : 0.55 + 0.45 * bell;
+    const x = i * w + w / 2, y0 = (H - h) / 2 + lw, y1 = (H + h) / 2 - lw;
+    const g = ctx.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, c + '00'); g.addColorStop(0.18, c); g.addColorStop(0.82, c); g.addColorStop(1, c + '00');
+    ctx.strokeStyle = g; ctx.shadowColor = c; ctx.shadowBlur = Math.max(6, w * 1.4);
+    ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
   });
+  // the white-hot heart where all the colours meet
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  const core = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.min(W, H) * 0.42);
+  core.addColorStop(0, 'rgba(255,250,242,.0)'); core.addColorStop(0.5, 'rgba(255,246,236,.0)'); core.addColorStop(1, 'rgba(255,246,236,0)');
+  ctx.fillStyle = core; ctx.beginPath(); ctx.ellipse(W / 2, H / 2, W * 0.42, H * 0.42, 0, 0, 6.2832); ctx.fill();
+  ctx.restore();
 }
-let idle = Array.from({ length: 100 }, (_, i) => IDLE[(i * 7 + (i >> 2)) % IDLE.length] + '55');
+let idle = Array.from({ length: 72 }, (_, i) => IDLE[(i * 7 + (i >> 2)) % IDLE.length]);
+const g1 = $('glow1').getContext('2d'), g2 = $('glow2').getContext('2d'), r1 = $('rstrip').getContext('2d'), r2 = $('rglow').getContext('2d');
+function sizeGlow(){ for (const c of [$('glow1'), $('glow2'), $('rstrip'), $('rglow')]) { c.width = strip.width; c.height = strip.height; } }
+sizeGlow(); addEventListener('resize', sizeGlow);
 (function loop(now){
-  const live = lines.length ? lines : idle;
-  drawStrip(sctx, strip.width, strip.height, live, reduce || state.result ? 0 : now / 2400, lines.length ? state.total : 100);
+  const code = window.codeBars;
+  const live = code ? code.cols : lines.length ? lines : idle;
+  if ($('glow1').width !== strip.width) sizeGlow();
+  drawStrip(sctx, strip.width, strip.height, live, reduce ? 0 : now / 1000, code ? code.cols.length : lines.length ? state.total : 72, state.result ? 0.25 : 1, code ? code.heights : null);
+  for (const g of [g1, g2, r1, r2]) { g.clearRect(0, 0, strip.width, strip.height); g.drawImage(strip, 0, 0); }
   requestAnimationFrame(loop);
 })(0);
 
@@ -234,6 +349,9 @@ let V, processor, vision;
 async function load(){
   if (vision) return;
   V = await (await fetch('values.json')).json();
+  // deeper, saturated colours (values.json keeps the embeddings; the palette lives here)
+  const DEEP = { connection:'#FF2E63', care:'#FF5FA2', savor:'#FFB000', awe:'#00B8FF', discovery:'#7A3CFF', growth:'#2257FF', beauty:'#FF3DCB', self:'#FFE14D', curiosity:'#00D68F', comfort:'#9B7BFF' };
+  for (const v of V.values) if (DEEP[v.id]) v.color = DEEP[v.id];
   processor = await AutoProcessor.from_pretrained(V.model);
   try { vision = await CLIPVisionModelWithProjection.from_pretrained(V.model, { dtype: 'fp16' }); }
   catch { vision = await CLIPVisionModelWithProjection.from_pretrained(V.model, { dtype: 'fp32' }); }
@@ -260,11 +378,44 @@ function score(e){
 const top = (mix) => mix.indexOf(Math.max(...mix));
 
 /* ---------- flow ---------- */
+// The picker can take a while to hand photos back (iOS converts them first). Say so, and start
+// downloading the model the moment the button is pressed so analysis can begin right away.
+let waiting = false, waitTimer;
+const ctaEl = () => document.querySelector('label.cta');
+function busyCta(on){ const c = ctaEl(); c.textContent = on ? T[lang].fetching : T[lang].cta; c.style.opacity = on ? '.6' : ''; }
+$('pick').addEventListener('click', () => { waiting = true; load().catch(() => {}); });
+addEventListener('focus', () => { if (!waiting) return; setTimeout(() => { if (waiting) { busyCta(true); clearTimeout(waitTimer); waitTimer = setTimeout(() => { waiting = false; busyCta(false); }, 90000); } }, 400); });
+$('pick').addEventListener('cancel', () => { waiting = false; busyCta(false); });
+async function shotAt(file){
+  // EXIF DateTimeOriginal from a JPEG; falls back to the file date
+  try {
+    const b = new DataView(await file.slice(0, 196608).arrayBuffer());
+    if (b.getUint16(0) !== 0xFFD8) return file.lastModified;
+    let o = 2;
+    while (o < b.byteLength - 4) {
+      const m = b.getUint16(o), len = b.getUint16(o + 2);
+      if (m === 0xFFE1 && b.getUint32(o + 4) === 0x45786966) {
+        const t = o + 10, le = b.getUint16(t) === 0x4949, u16 = (x) => b.getUint16(t + x, le), u32 = (x) => b.getUint32(t + x, le);
+        const scan = (ifd) => { const n = u16(ifd); for (let i = 0; i < n; i++) { const e = ifd + 2 + i * 12, tag = u16(e); if (tag === 0x9003 || tag === 0x0132) { const off = u32(e + 8); let s = ''; for (let k = 0; k < 19; k++) s += String.fromCharCode(b.getUint8(t + off + k)); return s; } if (tag === 0x8769) { const r = scan(u32(e + 8)); if (r) return r; } } return null; };
+        const s = scan(u32(4));
+        if (s) { const [d, h] = s.split(' '); const x = Date.parse(d.replace(/:/g, '-') + 'T' + (h || '00:00:00')); if (!isNaN(x)) return x; }
+        return file.lastModified;
+      }
+      o += 2 + len;
+    }
+  } catch {}
+  return file.lastModified;
+}
+const cos = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
 $('pick').onchange = async (ev) => {
+  waiting = false; clearTimeout(waitTimer); busyCta(false);
   let files = [...ev.target.files].filter((f) => f.type.startsWith('image/') || /\.(heic|jpe?g|png|webp)$/i.test(f.name));
   ev.target.value = '';
   if (files.length < 20) { alert(T[lang].few); return; }
-  files.sort((a, b) => b.lastModified - a.lastModified); files = files.slice(0, 150);  // most recent first
+  const dated = await Promise.all(files.map(async (f) => ({ f, t: await shotAt(f) })));
+  dated.sort((a, b) => a.t - b.t);
+  const N = Math.min(150, dated.length);   // evenly spaced across everything chosen, oldest to newest
+  files = Array.from({ length: N }, (_, i) => dated[Math.floor((i * dated.length) / N)].f);
   state.photos = []; state.result = null; state.total = files.length; lines = [];
   show('read'); $('readp').textContent = T[lang].loading;
   try { await load(); } catch { alert(T[lang].fail); show('intro'); return; }
@@ -272,8 +423,10 @@ $('pick').onchange = async (ev) => {
     try {
       const { raw, thumb } = await prep(f);
       const { image_embeds } = await vision(await processor(raw));
-      const s = score(image_embeds.normalize().tolist()[0]);
-      const p = { thumb, ...s, out: s.priv > 0.5, auto: s.priv > 0.5 };
+      const e = image_embeds.normalize().tolist()[0];
+      const s = score(e);
+      const dup = !(s.priv > 0.5) && state.photos.some((q) => q.e && cos(q.e, e) > 0.93);
+      const p = { thumb, ...s, e, out: s.priv > 0.5 || dup, auto: s.priv > 0.5, dup };
       state.photos.push(p);
       lines.push(p.out ? '#3A3732' : V.values[top(p.mix)].color);
     } catch {}
@@ -283,7 +436,7 @@ $('pick').onchange = async (ev) => {
   renderGrid(); show('review'); scrollTo({ top: 0 });
 };
 function renderGrid(){
-  $('grid').innerHTML = state.photos.map((p, i) => `<button class="${p.out ? 'out' : ''}" data-i="${i}" data-x="${T[lang].out}" aria-pressed="${p.out}"><img src="${p.thumb}" alt=""></button>`).join('');
+  $('grid').innerHTML = state.photos.map((p, i) => `<button class="${p.out ? 'out' : ''}" data-i="${i}" data-x="${p.dup ? T[lang].similar : T[lang].out}" aria-pressed="${p.out}"><img src="${p.thumb}" alt=""></button>`).join('');
   $('grid').querySelectorAll('button').forEach((b) => b.onclick = () => {
     const p = state.photos[+b.dataset.i]; p.out = !p.out;
     b.classList.toggle('out', p.out); b.setAttribute('aria-pressed', p.out);
@@ -309,6 +462,9 @@ $('go').onclick = () => {
 };
 function renderResult(){
   const { n, w, tops, order } = state.result, L = T[lang], vs = V.values;
+  const ty = typeOf(order);
+  $('code').innerHTML = ty.vals.map((v) => `<span style="color:${v.color}">${ARCH[v.id].c}</span>`).join('');
+  $('tname').textContent = ty.name;
   $('headline').innerHTML = L.headline(vs[order[0]], vs[order[1]]);
   $('bands').innerHTML = order.filter((i) => w[i] > 0.02).map((i) => `<i style="flex:${w[i]};background:${vs[i].color}"></i>`).join('');
   $('legend').innerHTML = order.slice(0, 3).map((i) => `<li><span class="n"><i style="background:${vs[i].color}"></i>${vs[i][lang].name}</span><span class="p">${Math.round(w[i] * 100)}%</span><span class="l">${vs[i][lang].line}</span></li>`).join('');
@@ -317,6 +473,18 @@ function renderResult(){
   $('note').textContent = L.note(n, tops[order[0]], vs[order[0]][lang].name);
 }
 
+/* ---------- type: three letters and a name, like a blood type for what you value ---------- */
+const ARCH = {
+  connection:{c:'C', ko:['따뜻한','난로'], en:['Warm','Hearth']}, care:{c:'K', ko:['다정한','파수꾼'], en:['Gentle','Keeper']},
+  savor:{c:'S', ko:['느린','미식가'], en:['Slow','Taster']}, awe:{c:'A', ko:['드넓은','수평선'], en:['Wide','Horizon']},
+  discovery:{c:'D', ko:['떠도는','길잡이'], en:['Restless','Wayfinder']}, growth:{c:'G', ko:['솟는','등반가'], en:['Rising','Climber']},
+  beauty:{c:'B', ko:['빛나는','큐레이터'], en:['Bright','Curator']}, self:{c:'X', ko:['대담한','거울'], en:['Bold','Mirror']},
+  curiosity:{c:'Q', ko:['캐묻는','탐구자'], en:['Curious','Seeker']}, comfort:{c:'H', ko:['고요한','항구'], en:['Quiet','Harbor']},
+};
+function typeOf(order){
+  const [a, b, c] = order.slice(0, 3).map((i) => V.values[i]);
+  return { code: [a, b, c].map((v) => ARCH[v.id].c).join(''), name: `${ARCH[b.id][lang][0]} ${ARCH[a.id][lang][1]}`, vals: [a, b, c] };
+}
 /* ---------- share card ---------- */
 async function card(){
   await document.fonts.ready;
@@ -324,12 +492,16 @@ async function card(){
   const x = c.getContext('2d'); x.fillStyle = '#131210'; x.fillRect(0, 0, W, H);
   const { w, order, sorted } = state.result, L = T[lang], vs = V.values;
   x.fillStyle = '#9A948A'; x.font = '500 34px "Pretendard Variable", sans-serif'; x.fillText(L.card, 90, 170);
+  const ty = typeOf(order); let cx = 90;
+  x.font = '900 170px "Pretendard Variable", sans-serif';
+  ty.vals.forEach((v) => { x.fillStyle = v.color; x.shadowColor = v.color; x.shadowBlur = 40; x.fillText(ARCH[v.id].c, cx, 340); cx += x.measureText(ARCH[v.id].c).width + 8; });
+  x.shadowBlur = 0; x.fillStyle = '#EDE9E2'; x.font = '700 52px "Pretendard Variable", sans-serif'; x.fillText(ty.name, 90, 420);
   const sc = document.createElement('canvas'); sc.width = W - 180; sc.height = 520;
-  drawStrip(sc.getContext('2d'), sc.width, sc.height, sorted, 0, sorted.length); x.drawImage(sc, 90, 300);
-  let y = 1000;
+  drawStrip(sc.getContext('2d'), sc.width, sc.height, sorted, 0.7, sorted.length, 0.25); x.drawImage(sc, 90, 470);
+  let y = 1130;
   order.slice(0, 3).forEach((i, k) => {
     x.fillStyle = vs[i].color; x.fillRect(90, y - 34, 40, 6);
-    x.fillStyle = '#EDE9E2'; x.font = `700 ${k ? 62 : 84}px "Noto Serif KR", serif`; x.fillText(vs[i][lang].name, 150, y);
+    x.fillStyle = '#EDE9E2'; x.font = `700 ${k ? 62 : 84}px "Pretendard Variable", sans-serif`; x.fillText(vs[i][lang].name, 150, y);
     x.fillStyle = '#9A948A'; x.font = '500 36px "Pretendard Variable", sans-serif'; x.textAlign = 'right'; x.fillText(Math.round(w[i] * 100) + '%', W - 90, y); x.textAlign = 'left';
     y += k ? 120 : 150;
   });
@@ -340,7 +512,7 @@ $('save').onclick = async () => { const b = await card(); const a = document.cre
 $('share').onclick = async () => {
   try {
     const b = await card(); const file = new File([b], 'mirroll.png', { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) return await navigator.share({ files: [file], text: T[lang].shareText + ' ' + url });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) return await navigator.share({ files: [file], text: `${typeOf(state.result.order).code} · ${typeOf(state.result.order).name}. ${T[lang].shareText} ${url}` });
     if (navigator.share) return await navigator.share({ text: T[lang].shareText, url });
   } catch (e) { if (e.name === 'AbortError') return; }
   await navigator.clipboard?.writeText(url); alert(url);
