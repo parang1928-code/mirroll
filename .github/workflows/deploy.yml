@@ -21,11 +21,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test the core engine
+        run: node --test
+      - name: Mirroll reflects itself, and preact for the README
+        run: |
+          node cli/mirroll.mjs . --svg site/mirroll.svg
+          node cli/mirroll.mjs preactjs/preact --svg site/preact.svg
       - name: Compute value embeddings
         working-directory: tools
         run: |
-          npm install @huggingface/transformers@3.8.1
+          npm install @huggingface/transformers@3.8.1 sharp@0.33.5
           node embed.mjs
+      - name: Assemble the site
+        run: |
+          cp -r core site/core
+          node tools/og.mjs site/og.svg
+          node -e "require('./tools/node_modules/sharp')('site/og.svg').png().toFile('site/og.png').then(() => console.log('og.png'))"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
