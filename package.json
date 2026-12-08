@@ -1,0 +1,11 @@
+{
+  "name": "mirroll",
+  "version": "1.0.0",
+  "description": "What does this codebase value? One line per file, colored by what it cares about.",
+  "bin": { "mirroll": "cli/mirroll.js" },
+  "files": ["cli"],
+  "engines": { "node": ">=16" },
+  "license": "MIT",
+  "author": "Junik Park",
+  "repository": "github:parang1928-code/mirroll"
+}
