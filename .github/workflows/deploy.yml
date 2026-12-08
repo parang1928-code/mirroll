@@ -30,13 +30,17 @@ jobs:
       - name: Compute value embeddings
         working-directory: tools
         run: |
-          npm install @huggingface/transformers@3.8.1 sharp@0.33.5
+          npm install @huggingface/transformers@3.8.1
           node embed.mjs
       - name: Assemble the site
         run: |
           cp -r core site/core
           node tools/og.mjs site/og.svg
-          node -e "require('./tools/node_modules/sharp')('site/og.svg').png().toFile('site/og.png').then(() => console.log('og.png'))"
+      - name: Share image (never blocks the deploy)
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/og && cd /tmp/og && npm init -y >/dev/null && npm install sharp@0.33.5
+          node -e "require('/tmp/og/node_modules/sharp')(process.argv[1]).png().toFile(process.argv[2]).then(() => console.log('og.png'))" "$GITHUB_WORKSPACE/site/og.svg" "$GITHUB_WORKSPACE/site/og.png"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
