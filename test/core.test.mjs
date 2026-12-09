@@ -72,3 +72,16 @@ test('too little code is reported, not guessed', () => {
   assert.equal(r.ok, false);
   assert.match(r.reason, /one source file/);
 });
+
+import { twin } from '../core/core.mjs';
+test('twin finds the closest codebase in the atlas, and never the repo itself', () => {
+  const atlas = [
+    { repo: 'a/sun', shape: 'sun', files: 10, chain: 4, coreCode: 0.5, coreGravity: 0.5, core: [{ w: 0.5 }], principles: [{ id: 'cli', t: 'CLI' }] },
+    { repo: 'b/tower', shape: 'tower', files: 400, chain: 30, coreCode: 0.05, coreGravity: 0.1, core: [{ w: 0.02 }], principles: [{ id: 'async', t: 'Async' }] },
+  ];
+  const r = { ok: true, shape: { id: 'sun' }, stats: { files: 12, chain: 4, coreShareOfCode: 0.45, coreShareOfGravity: 0.5 }, ranked: [{ weight: 0.45 }], principles: [{ id: 'cli' }] };
+  const t = twin(r, atlas);
+  assert.equal(t.repo, 'a/sun'); assert.ok(t.sameShape); assert.deepEqual(t.shared.map((p) => p.id), ['cli']);
+  assert.equal(twin(r, atlas, 'a/sun').repo, 'b/tower');
+  assert.equal(twin({ ok: false }, atlas), null);
+});
