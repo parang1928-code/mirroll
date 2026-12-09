@@ -1,0 +1,69 @@
+name: Mirroll core card
+description: Keeps a card of your codebase's core in the repo, so the README always shows which files everything leans on.
+author: parang1928-code
+branding:
+  icon: sun
+  color: yellow
+inputs:
+  path:
+    description: Where to write the card, relative to the repository root.
+    default: mirroll.svg
+  folder:
+    description: Which folder to read (for a monorepo, a package folder).
+    default: .
+  name:
+    description: The name shown on the card. Defaults to owner/repo.
+    default: ''
+  commit:
+    description: Commit the card when it changed. Set to false to only write it (for example, to upload it yourself).
+    default: 'true'
+  message:
+    description: Commit message.
+    default: 'Mirroll: refresh the core card'
+outputs:
+  core:
+    description: The core files, one per line.
+    value: ${{ steps.read.outputs.core }}
+  shape:
+    description: The shape of the codebase (Sun, Binary, Constellation, Tower or Nebula).
+    value: ${{ steps.read.outputs.shape }}
+  changed:
+    description: Whether the card changed.
+    value: ${{ steps.save.outputs.changed }}
+runs:
+  using: composite
+  steps:
+    - id: read
+      shell: bash
+      env:
+        IN_PATH: ${{ inputs.path }}
+        IN_FOLDER: ${{ inputs.folder }}
+        IN_NAME: ${{ inputs.name || github.repository }}
+      run: |
+        command -v node >/dev/null || { echo "::error::Mirroll needs Node 18 or newer. Add actions/setup-node before this step."; exit 1; }
+        mkdir -p "$(dirname "$IN_PATH")"
+        node "$GITHUB_ACTION_PATH/cli/mirroll.mjs" "$IN_FOLDER" --svg "$IN_PATH" --name "$IN_NAME" --json > "$RUNNER_TEMP/mirroll.json"
+        node -e '
+          const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+          const out = require("fs").createWriteStream(process.env.GITHUB_OUTPUT, { flags: "a" });
+          out.write(`shape=${r.shape.name}\ncore<<MIRROLL_EOF\n${r.core.map((c) => c.path).join("\n")}\nMIRROLL_EOF\n`);
+          const sum = require("fs").createWriteStream(process.env.GITHUB_STEP_SUMMARY, { flags: "a" });
+          sum.write(`### The core of ${process.env.IN_NAME}\n\n**${r.shape.name}.** ${r.shape.line}\n\n${r.core.map((c) => "- `" + c.path + "`").join("\n")}\n`);
+        ' "$RUNNER_TEMP/mirroll.json"
+    - id: save
+      shell: bash
+      env:
+        IN_PATH: ${{ inputs.path }}
+        IN_COMMIT: ${{ inputs.commit }}
+        IN_MESSAGE: ${{ inputs.message }}
+      run: |
+        if git diff --quiet -- "$IN_PATH" && git ls-files --error-unmatch "$IN_PATH" >/dev/null 2>&1; then
+          echo "changed=false" >> "$GITHUB_OUTPUT"; echo "The card is up to date."; exit 0
+        fi
+        echo "changed=true" >> "$GITHUB_OUTPUT"
+        [ "$IN_COMMIT" = "true" ] || { echo "The card changed; not committing (commit: false)."; exit 0; }
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add -- "$IN_PATH"
+        git commit -m "$IN_MESSAGE" -- "$IN_PATH"
+        git push || { echo "::error::Could not push the card. Give the workflow 'permissions: contents: write'."; exit 1; }

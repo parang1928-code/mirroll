@@ -61,6 +61,25 @@ Put the card in your README:
 ![The core of this repo](./mirroll.svg)
 ```
 
+…and keep it true as the code changes, with the Action. Save this as `.github/workflows/mirroll.yml`:
+
+```yaml
+name: mirroll
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: parang1928-code/mirroll@main
+```
+
+It reads the repo on every push, rewrites `mirroll.svg` only when the core moves, and lists the core in the run summary. Inputs: `path` (where the card goes), `folder` (one package of a monorepo), `name`, and `commit: false` to write the card without committing it. Outputs: `core`, `shape`, `changed`.
+
 ## Your camera roll
 
 Choose photos from across the years. Mirroll reads each scene with a small vision model (MobileCLIP, through transformers.js) and measures how close it sits to ten human values, such as connection, care, awe, growth and beauty. It returns a three-letter type and a name, for example **CAG**, *Wide Hearth*.
