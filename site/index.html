@@ -113,6 +113,9 @@ h2{font-weight:800;letter-spacing:-.03em;font-size:clamp(24px,6.4vw,32px);line-h
 .shape span{display:block;font-size:13px;color:var(--mute)}
 .shape b{display:block;margin-top:2px;font-size:clamp(46px,14vw,64px);font-weight:850;letter-spacing:-.04em;line-height:1.05;text-shadow:0 0 34px rgba(255,255,255,.35)}
 .shape p{margin-top:8px;font-size:15px;color:#D6D0C6}
+.twin{margin-top:14px;text-align:center;font-size:14px;line-height:1.6;color:var(--mute)}
+.twin a{color:var(--paper);font-weight:700;text-underline-offset:3px}
+.twin small{display:block;font-size:12.5px;color:var(--dim)}
 #codeRes h3{margin-top:34px;font-size:13px;font-weight:600;color:var(--mute)}
 .files{list-style:none;margin-top:10px;border-top:1px solid var(--line)}
 .files li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -193,6 +196,7 @@ footer{margin-top:auto;padding-top:36px;font-size:12px;color:var(--dim);line-hei
       <h2 class="cname"><a id="cName" target="_blank" rel="noopener"></a></h2>
       <p class="cmeta" id="cMeta"></p>
       <div class="shape"><span data-t="cShape"></span><b id="cShapeN"></b><p id="cShapeL"></p></div>
+      <p class="twin" id="cTwin" hidden></p>
       <h3 data-t="cCore"></h3>
       <ol class="files" id="cCoreL"></ol>
       <p class="csum" id="cSum"></p>
@@ -246,7 +250,7 @@ const T = {
     cCopy:'링크 복사', cCopied:'복사됨', cAgain:'다른 저장소 비추기', cCli:'내 컴퓨터에서:', cNone:'뚜렷한 설계 패턴 하나가 지배하지 않습니다.',
     cHow:'방법: 파일 사이의 모든 import를 연결선으로 보고, PageRank(무엇에 기대는가)와 매개 중심성(어디로 흐름이 지나가는가)을 함께 계산해 엔진과 지반을 나눕니다. 원리는 코드에서 근거를 찾은 것만 보여줍니다. JavaScript, TypeScript, Python.',
     cMeta:(f,l,ms)=>`파일 ${f}개 · ${l.toLocaleString()}줄 · ${(ms/1000).toFixed(1)}초`, cSum:(c,f,w,k)=>`파일 ${f}개 중 ${c}개가 전체 무게의 ${w}%를 차지합니다. 코드 양으로는 ${k}%입니다.`,
-    cUsed:(n)=>`${n}곳에서 씀`, cLines:(n)=>`${n}줄`, cMore:(n)=>`외 ${n}곳`,
+    twinL:'52개 유명 프로젝트 중 가장 닮은 코드', twinShape:(s)=>`같은 모양(${s})`, twinPrin:(p)=>`같은 원리: ${p}`, cUsed:(n)=>`${n}곳에서 씀`, cLines:(n)=>`${n}줄`, cMore:(n)=>`외 ${n}곳`,
     rFetch:'파일 목록을 받는 중', rFiles:(i,n)=>`파일 ${n}개 중 ${i}개`, rRead:'코드를 읽고 있습니다', rStage:'읽기',
     e404:'그 이름의 공개 저장소를 찾지 못했습니다. owner/repo 형식인지 확인해주세요.', eFormat:'owner/repo 형식이나 GitHub 주소를 넣어주세요.', eLimit:(m)=>`GitHub가 이 네트워크에 허용하는 시간당 조회 수를 다 썼습니다. 약 ${m}분 뒤에 다시 시도하거나, 아래 명령으로 내 컴퓨터에서 실행하세요.`, eNet:'GitHub에 연결하지 못했습니다. 잠시 뒤 다시 시도해주세요.',
   },
@@ -272,7 +276,7 @@ const T = {
     cCopy:'Copy link', cCopied:'Copied', cAgain:'Reflect another repo', cCli:'On your machine:', cNone:'No single architectural pattern dominates.',
     cHow:'How: every import between files becomes an edge. PageRank (what the code leans on) and betweenness (where the traffic passes) together separate the engine from the ground. Principles are shown only when the code itself provides the evidence. JavaScript, TypeScript and Python.',
     cMeta:(f,l,ms)=>`${f} files · ${l.toLocaleString('en-US')} lines · ${(ms/1000).toFixed(1)}s`, cSum:(c,f,w,k)=>`${c} of ${f} files carry ${w}% of the weight with ${k}% of the code.`,
-    cUsed:(n)=>`used by ${n}`, cLines:(n)=>`${n} lines`, cMore:(n)=>`+${n} more`,
+    twinL:'Of 52 famous projects, shaped most like', twinShape:(s)=>`same shape (${s})`, twinPrin:(p)=>`built on ${p}`, cUsed:(n)=>`used by ${n}`, cLines:(n)=>`${n} lines`, cMore:(n)=>`+${n} more`,
     rFetch:'Fetching the file list', rFiles:(i,n)=>`${i} of ${n} files`, rRead:'Reading the code', rStage:'Reading',
     e404:'No public repo by that name. Check that it is owner/repo.', eFormat:'Enter owner/repo or a GitHub link.', eLimit:(m)=>`GitHub's hourly limit for this network is used up. Try again in about ${m} min, or run it on your machine with the command below.`, eNet:'Could not reach GitHub. Please try again in a moment.',
     shareText:'My camera roll showed me what I value. Photos never leave your phone', card:'What my camera roll says',

@@ -1,5 +1,5 @@
 // The code mirror: owner/repo in, its core out. Everything runs in this browser.
-import { analyze, isSource } from './core/core.mjs';
+import { analyze, isSource, twin } from './core/core.mjs';
 import { card, mirrorOrder, colours } from './core/card.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -102,7 +102,16 @@ function render() {
   $('cGroundL').innerHTML = r.ground.map((g) => `<li><a href="${blob(g.path)}" target="_blank" rel="noopener">${esc(g.path)}</a><small>${t('cUsed', g.usedBy)}</small></li>`).join('');
   $('cCmd').textContent = `npx github:${HOME} ${meta.full_name}`;
   $('cCard').alt = `${meta.full_name}: ${r.shape.name}. Core: ${r.core.map((c) => c.path).join(', ')}`;
+  // the famous codebase it is shaped most like, from the atlas
+  const tw = last.twin;
+  $('cTwin').hidden = !tw;
+  if (tw) {
+    const why = [tw.sameShape ? t('twinShape', tr(r.shape.id, r.shape.name, 0)) : '', tw.shared.length ? t('twinPrin', tw.shared.map((p) => tr(p.id, p.title, 0)).join(', ')) : ''].filter(Boolean).join(' · ');
+    $('cTwin').innerHTML = `${esc(t('twinL'))}<br><a href="atlas.html#${encodeURIComponent(tw.repo).replace('%2F', '/')}">${esc(tw.repo)}</a>${why ? `<small>${esc(why)}</small>` : ''}`;
+  }
 }
+let ATLAS = null;
+const atlas = async () => { if (!ATLAS) try { ATLAS = await (await fetch('atlas.json')).json(); } catch { ATLAS = []; } return ATLAS; };
 
 async function run(input, { push = true } = {}) {
   if (busy) return;
@@ -120,7 +129,7 @@ async function run(input, { push = true } = {}) {
     await new Promise((r) => setTimeout(r, 30));
     const r = analyze(files, { name: meta.full_name });
     if (!r.ok) throw new Fail(r.reason);
-    last = { r, meta, branch, ms: performance.now() - t0 };
+    last = { r, meta, branch, ms: performance.now() - t0, twin: twin(r, await atlas(), meta.full_name) };
     window.codeBars = bars(r);
     const svg = card(r, { name: meta.full_name });
     if ($('cCard').src.startsWith('blob:')) URL.revokeObjectURL($('cCard').src);
