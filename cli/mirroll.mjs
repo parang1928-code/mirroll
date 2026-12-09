@@ -59,7 +59,7 @@ const files = [];
 
 const r = analyze(files, { name });
 cleanup?.();
-if (flag('--json')) { const { ranked, ...rest } = r; console.log(JSON.stringify({ ...rest, ranked: ranked?.slice(0, 50) }, null, 2)); process.exit(r.ok ? 0 : 2); }
+if (flag('--json')) { if (r.ok && val('--svg') && !flag('--no-svg')) writeFileSync(val('--svg'), card(r, { name })); const { ranked, ...rest } = r; console.log(JSON.stringify({ ...rest, ranked: ranked?.slice(0, 50) }, null, 2)); process.exit(r.ok ? 0 : 2); }
 if (!r.ok) { console.error(`mirroll: ${r.reason}`); process.exit(2); }
 
 // ---------- print ----------
