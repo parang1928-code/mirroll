@@ -32,6 +32,12 @@ jobs:
         run: |
           npm install @huggingface/transformers@3.8.1
           node embed.mjs
+      - name: The atlas, read fresh from 52 projects (never blocks the deploy)
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/atlas site/atlas
+          grep -v '^\s*$' tools/atlas-list.txt | xargs -P 8 -I{} sh -c 'd=$(echo {} | tr / _); timeout 240 git clone -q --depth 1 https://github.com/{} /tmp/atlas/$d || echo "skipped {}"'
+          node --max-old-space-size=6000 tools/atlas.mjs /tmp/atlas site
       - name: Assemble the site
         run: |
           cp -r core site/core
