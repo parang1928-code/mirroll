@@ -105,6 +105,7 @@ h2{font-weight:800;letter-spacing:-.03em;font-size:clamp(24px,6.4vw,32px);line-h
 .rh{margin-top:9px;font-size:12px;line-height:1.6;color:var(--dim);text-align:center}
 .rh.err{color:#FF6A7E}
 .rex{margin-top:8px;font-size:12.5px;color:var(--dim);text-align:center}
+.rex a{color:var(--paper);text-underline-offset:3px;font-size:13px}
 .rex button{color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:2px 3px;font-size:12.5px}
 .cname{margin-top:4px;font-size:clamp(22px,6vw,30px);word-break:break-all}.cname a{text-decoration:none}
 .cmeta{margin-top:6px;font-size:13px;color:var(--mute)}
@@ -156,6 +157,7 @@ footer{margin-top:auto;padding-top:36px;font-size:12px;color:var(--dim);line-hei
         <div class="rf"><input id="repo" name="repo" placeholder="owner/repo" spellcheck="false" autocapitalize="off" inputmode="url" aria-describedby="repoHint"><button type="submit" data-t="repoGo"></button></div>
         <p class="rh" id="repoHint" data-t="repoH"></p>
         <p class="rex"><span data-t="repoTry"></span> <button type="button" data-r="preactjs/preact">preact</button> <button type="button" data-r="pallets/flask">flask</button> <button type="button" data-r="axios/axios">axios</button> <button type="button" data-r="colinhacks/zod">zod</button></p>
+        <p class="rex"><a href="atlas.html" data-t="atlas"></a></p>
       </form>
     </section>
 
@@ -239,7 +241,7 @@ const T = {
     foot:'Mirroll · 사진은 이 기기 안에서만 처리되며 저장하거나 학습에 쓰지 않습니다.<br>made by Junik Park · <a href="https://github.com/parang1928-code/mirroll/issues/new?title=Feedback%3A%20&labels=feedback" target="_blank" rel="noopener">의견 보내기</a>',
     hand:'이 분석은 휴대폰 사진첩으로 해야 정확합니다. 휴대폰 카메라로 아래 코드를 비추면 바로 열립니다.',
     shareText:'사진첩으로 내가 뭘 소중히 여기는지 봤어. 사진은 폰 밖으로 안 나감', card:'사진첩이 말해준 나',
-    repoL:'코드도 비춰볼 수 있습니다', repoGo:'비추기', repoH:'공개 GitHub 저장소의 핵심 파일, 핵심 요소, 설계 원리를 찾아줍니다. 코드는 이 브라우저 안에서만 분석합니다.', repoTry:'예시:',
+    repoL:'코드도 비춰볼 수 있습니다', repoGo:'비추기', repoH:'공개 GitHub 저장소의 핵심 파일, 핵심 요소, 설계 원리를 찾아줍니다. 코드는 이 브라우저 안에서만 분석합니다.', repoTry:'예시:', atlas:'유명 오픈소스 52개의 핵심 지도 보기',
     cStage:'핵심', cShape:'구조', cCore:'핵심 파일 · 실제로 일이 일어나는 곳', cPrin:'핵심 원리 · 코드에서 찾은 근거와 함께', cEl:'핵심 요소 · 다른 파일들이 가장 많이 부르는 이름', cGround:'지반', cGroundL:'모두가 딛고 서 있지만, 엔진은 아닌 파일',
     cCopy:'링크 복사', cCopied:'복사됨', cAgain:'다른 저장소 비추기', cCli:'내 컴퓨터에서:', cNone:'뚜렷한 설계 패턴 하나가 지배하지 않습니다.',
     cHow:'방법: 파일 사이의 모든 import를 연결선으로 보고, PageRank(무엇에 기대는가)와 매개 중심성(어디로 흐름이 지나가는가)을 함께 계산해 엔진과 지반을 나눕니다. 원리는 코드에서 근거를 찾은 것만 보여줍니다. JavaScript, TypeScript, Python.',
@@ -265,7 +267,7 @@ const T = {
     few:'Too few photos. Please choose at least 20.', similar:'Similar', fail:'Could not load the analysis model on this device. Please try the latest Chrome or Safari.',
     foot:'Mirroll · Photos are processed only on this device and are never stored or used for training.<br>made by Junik Park · <a href="https://github.com/parang1928-code/mirroll/issues/new?title=Feedback%3A%20&labels=feedback" target="_blank" rel="noopener">Send feedback</a>',
     hand:'This works best with the photos on your phone. Point your phone camera at this code to open it there.',
-    repoL:'It reflects code, too', repoGo:'Reflect', repoH:'Finds the core files, core elements and design principles of any public GitHub repo. The code is analysed inside this browser.', repoTry:'Try',
+    repoL:'It reflects code, too', repoGo:'Reflect', repoH:'Finds the core files, core elements and design principles of any public GitHub repo. The code is analysed inside this browser.', repoTry:'Try', atlas:'See the core of 52 famous open-source projects',
     cStage:'The core of', cShape:'Shape', cCore:'Core files · where the work happens', cPrin:'Core principles · with evidence from the code', cEl:'Core elements · the names the rest of the code reaches for', cGround:'Ground', cGroundL:'What everything stands on, but not the engine',
     cCopy:'Copy link', cCopied:'Copied', cAgain:'Reflect another repo', cCli:'On your machine:', cNone:'No single architectural pattern dominates.',
     cHow:'How: every import between files becomes an edge. PageRank (what the code leans on) and betweenness (where the traffic passes) together separate the engine from the ground. Principles are shown only when the code itself provides the evidence. JavaScript, TypeScript and Python.',

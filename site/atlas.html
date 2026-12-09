@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The core of 52 open-source projects · Mirroll atlas</title>
+<meta name="description" content="React, Django, Vite, Flask, zod and 47 more, read by one engine. The few files each codebase leans on, its shape, and the ideas it is built on, with links to the exact lines.">
+<meta property="og:title" content="The core of 52 open-source projects">
+<meta property="og:description" content="The few files each codebase leans on, its shape, and the ideas it is built on. Linked to the exact lines.">
+<meta property="og:image" content="https://parang1928-code.github.io/mirroll/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131210">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#131210;--paper:#EDE9E2;--soft:#D6D0C6;--mute:#9A948A;--dim:#5E5951;--line:#2A2824;--raise:#1B1A17;
+  --sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 24px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mute)}
+header a{text-decoration:none}header b{color:var(--paper);font-size:17px;letter-spacing:-.03em;font-weight:800}
+h1{margin-top:56px;font-weight:800;font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-.045em;max-width:14ch}
+.lead{margin-top:18px;max-width:60ch;font-size:16px;line-height:1.65;color:var(--soft)}
+.facts{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;color:var(--mute)}
+.facts b{display:block;color:var(--paper);font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bar{position:sticky;top:0;z-index:5;margin:40px -24px 0;padding:12px 24px;background:rgba(19,18,16,.92);backdrop-filter:blur(10px);display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;color:var(--soft)}
+.chip i{font-style:normal;color:var(--dim);margin-left:5px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--paper);color:var(--bg);border-color:var(--paper)}.chip[aria-pressed=true] i{color:#5E5951}
+.find{margin-left:auto;min-width:200px;flex:0 1 260px;background:var(--raise);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--paper);font:inherit;font-size:14px}
+.find::placeholder{color:var(--dim)}
+.meaning{margin-top:16px;font-size:14px;color:var(--mute);min-height:1.4em}
+.grid{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px 18px}
+.tile{display:block;text-align:left;width:100%}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:10px;background:#0f0e0c;transition:transform .25s}
+.tile:hover img{transform:translateY(-2px)}
+.tile .t{margin-top:9px;display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.tile .t b{font-weight:700}.tile .t span{color:var(--mute);white-space:nowrap}
+.tile .c{margin-top:3px;font-family:var(--mono);font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.none{margin-top:40px;color:var(--mute);font-size:15px}
+.none button{text-decoration:underline}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--dim)}
+footer a{color:var(--mute)}
+/* detail */
+dialog{margin:auto;max-width:760px;width:calc(100% - 24px);max-height:calc(100svh - 24px);background:var(--bg);color:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+.dh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.dh h2{font-size:20px;letter-spacing:-.03em;font-weight:800}.dh a{text-decoration:none}
+.x{font-size:22px;line-height:1;color:var(--mute);padding:4px 8px}
+.db{padding:20px 22px 26px}
+.db img{width:100%;border-radius:10px;display:block}
+.shape{margin-top:18px;font-size:15px;color:var(--soft);line-height:1.6}.shape b{color:var(--paper)}
+h3{margin-top:26px;font-size:13px;font-weight:600;color:var(--mute)}
+ol,ul{list-style:none;margin-top:8px}
+li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
+li a{font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere;text-decoration:none}li a:hover{text-decoration:underline}
+li small{color:var(--mute);white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.pr{display:block}.pr b{display:block;font-weight:700}.pr span{display:block;color:var(--soft);font-size:14px}.pr a{display:inline-block;margin-top:3px;color:var(--mute);font-size:12.5px}
+.acts{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid var(--line);border-radius:999px;padding:11px 17px;font-size:14.5px;text-decoration:none;display:inline-block}
+.btn.main{background:var(--paper);color:var(--bg);border-color:var(--paper);font-weight:700}
+.note{margin-top:14px;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--paper);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;transition:.25s;z-index:20;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:560px){.find{margin-left:0;flex:1 1 100%}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="./"><b>Mirroll</b></a><a href="./">Read your own repo</a></header>
+
+  <h1>The core of 52 open-source projects</h1>
+  <p class="lead">One engine read React, Django, Vite, Flask, zod and 47 more, and pulled out the few files each one leans on, the shape of the whole, and the ideas it is built on. Every claim links to the exact line it came from.</p>
+  <div class="facts" id="facts"></div>
+
+  <div class="bar" role="toolbar" aria-label="Filter by shape">
+    <div id="chips" style="display:contents"></div>
+    <input class="find" id="find" type="search" placeholder="Find a project or file" aria-label="Find a project or file">
+  </div>
+  <p class="meaning" id="meaning"></p>
+  <div class="grid" id="grid"></div>
+  <p class="none" id="none" hidden>Nothing here matches. <button id="clear">Show all 52</button></p>
+
+  <footer>
+    Read on the default branch of each project at the commit linked in its detail view, with
+    <a href="https://github.com/parang1928-code/mirroll/blob/main/core/core.mjs">core/core.mjs</a>:
+    imports become a graph, PageRank and betweenness find what the rest leans on, and plumbing (utils, types, constants, re-export files) is set aside.
+    Tests, docs, examples and build scripts are left out. The engine can be wrong; when it is, the issue link on each project is the fastest way to make it better.
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><h2 id="dt"></h2><button class="x" id="close" aria-label="Close">×</button></div>
+  <div class="db" id="db"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+const SHAPES = {
+  sun: ['Sun', 'One file holds the whole system in orbit.'],
+  binary: ['Binary', 'Two centres pull on each other and share the weight.'],
+  constellation: ['Constellation', 'A handful of bright files, each with its own pull.'],
+  tower: ['Tower', 'Layers stacked on layers: each one stands on the one below.'],
+  nebula: ['Nebula', 'Spread out: many packages, no single centre of gravity.'],
+};
+const ORDER = ['sun', 'binary', 'constellation', 'tower', 'nebula'];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slug = (r) => r.repo.replace('/', '__');
+const blob = (r, at) => { const [p, l] = at.split(/:(?=\d+$)/); return `https://github.com/${r.repo}/blob/${r.sha}/${p}${l ? '#L' + l : ''}`; };
+const fmt = (n) => n.toLocaleString('en-US');
+// file names alone, unless two are the same: then keep the folder too
+const short = (ps) => ps.map((p) => { const b = p.split('/').pop(); return ps.filter((q) => q.split('/').pop() === b).length > 1 ? p.split('/').slice(-2).join('/') : b; });
+let A = [], shape = 'all', q = '';
+
+function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 1800); }
+
+function facts(){
+  const files = A.reduce((s, r) => s + r.files, 0), loc = A.reduce((s, r) => s + r.loc, 0), ms = A.reduce((s, r) => s + r.ms, 0);
+  const share = A.map((r) => r.coreCode).sort((a, b) => a - b)[Math.floor(A.length / 2)];
+  $('facts').innerHTML = `<span><b>${fmt(files)}</b>source files</span><span><b>${(loc / 1e6).toFixed(2)}M</b>lines</span><span><b>${(ms / 1000).toFixed(0)} s</b>to read all of it</span><span><b>${Math.round(share * 100)}%</b>of the code is the core, typically</span>`;
+}
+
+function chips(){
+  const n = (s) => A.filter((r) => r.shape === s).length;
+  $('chips').innerHTML = [`<button class="chip" data-s="all" aria-pressed="${shape === 'all'}">All<i>${A.length}</i></button>`]
+    .concat(ORDER.filter(n).map((s) => `<button class="chip" data-s="${s}" aria-pressed="${shape === s}">${SHAPES[s][0]}<i>${n(s)}</i></button>`)).join('');
+  $('meaning').textContent = shape === 'all' ? 'Tap a project to see its core, its building blocks and the ideas it runs on.' : SHAPES[shape][1];
+}
+
+function grid(){
+  const k = q.toLowerCase();
+  const list = A.filter((r) => (shape === 'all' || r.shape === shape) && (!k || r.repo.toLowerCase().includes(k) || r.core.some((c) => c.p.toLowerCase().includes(k))));
+  $('grid').innerHTML = list.map((r) => `<button class="tile" data-r="${esc(r.repo)}" aria-label="${esc(r.repo)}, ${SHAPES[r.shape][0]}">
+      <img src="atlas/${slug(r)}.svg" alt="" loading="lazy" width="1200" height="630">
+      <div class="t"><b>${esc(r.repo)}</b><span>${SHAPES[r.shape][0]} · ${fmt(r.files)} files</span></div>
+      <div class="c">${short(r.core.map((c) => c.p)).map(esc).join('  ·  ')}</div></button>`).join('');
+  $('none').hidden = list.length > 0;
+}
+
+function open(repo, push = true){
+  const r = A.find((x) => x.repo === repo); if (!r) return;
+  if (push) history.replaceState(null, '', '#' + r.repo);
+  $('dt').innerHTML = `<a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.repo)}</a>`;
+  const issue = `https://github.com/parang1928-code/mirroll/issues/new?labels=atlas&title=${encodeURIComponent(`Atlas: ${r.repo}`)}&body=${encodeURIComponent(`The atlas says the core of ${r.repo} is:\n${r.core.map((c) => '- ' + c.p).join('\n')}\n\nWhat I think it should be, and why:\n`)}`;
+  $('db').innerHTML = `
+    <img src="atlas/${slug(r)}.svg" alt="The ${esc(r.repo)} mirror: one line per file, brightest in the middle">
+    <p class="shape"><b>${SHAPES[r.shape][0]}.</b> ${SHAPES[r.shape][1]} ${fmt(r.files)} files, ${fmt(r.loc)} lines; the longest chain of imports is ${r.chain} files deep.</p>
+    <h3>The core: ${r.core.length} file${r.core.length > 1 ? 's' : ''}, ${Math.round(r.coreCode * 100)}% of the code</h3>
+    <ol>${r.core.map((c) => `<li><a href="${blob(r, c.p)}" target="_blank" rel="noopener">${esc(c.p)}</a><small>${c.by ? `used by ${c.by}` : ''}</small></li>`).join('')}</ol>
+    ${r.elements.length ? `<h3>What the rest reaches for</h3><ul>${r.elements.map((e) => `<li><a href="${blob(r, e.at)}" target="_blank" rel="noopener">${esc(e.n)}</a><small>in ${e.by} file${e.by === 1 ? '' : 's'}</small></li>`).join('')}</ul>` : ''}
+    ${r.principles.length ? `<h3>Built on</h3><ul>${r.principles.map((p) => `<li class="pr"><b>${esc(p.t)}</b><span>${esc(p.line)}</span><a href="${blob(r, p.at)}" target="_blank" rel="noopener">${esc(p.at)} · ${p.c} places</a></li>`).join('')}</ul>` : ''}
+    ${r.ground.length ? `<h3>The ground it stands on</h3><ul>${r.ground.map((g) => `<li><a href="${blob(r, g.p)}" target="_blank" rel="noopener">${esc(g.p)}</a><small>used by ${g.by}</small></li>`).join('')}</ul>` : ''}
+    <div class="acts">
+      <a class="btn main" href="./?repo=${esc(r.repo)}">Read it live, today's code</a>
+      <button class="btn" id="copy">Copy link</button>
+      <a class="btn" href="${issue}" target="_blank" rel="noopener">Disagree? Say why</a>
+    </div>
+    <p class="note">Read at commit <a href="https://github.com/${esc(r.repo)}/tree/${r.sha}">${r.sha.slice(0, 7)}</a>. The live reading fetches the code again from GitHub, in your browser.</p>`;
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast('Link copied'); } catch { toast(location.href); } };
+  if (!$('dlg').open) $('dlg').showModal();
+  $('db').scrollTop = 0; $('dlg').scrollTop = 0;
+}
+
+$('chips').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; shape = b.dataset.s; chips(); grid(); };
+$('find').oninput = (e) => { q = e.target.value.trim(); grid(); };
+$('clear').onclick = () => { shape = 'all'; q = ''; $('find').value = ''; chips(); grid(); };
+$('grid').onclick = (e) => { const t = e.target.closest('.tile'); if (t) open(t.dataset.r); };
+$('close').onclick = () => $('dlg').close();
+$('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) $('dlg').close(); });
+$('dlg').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (h) open(h, false); });
+
+try {
+  A = await (await fetch('atlas.json')).json();
+  facts(); chips(); grid();
+  const h = decodeURIComponent(location.hash.slice(1)); if (h) open(h, false);
+} catch {
+  $('grid').innerHTML = '<p class="none">The atlas did not load. Reload the page to try again.</p>';
+}
+</script>
+</body>
+</html>
