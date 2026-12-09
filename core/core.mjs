@@ -394,3 +394,31 @@ export function analyze(input, opts = {}) {
 // Directory → colour, so the mirror shows the neighbourhoods of a codebase.
 export const PALETTE = ['#FF2E63', '#00B8FF', '#FFB000', '#7A3CFF', '#00D68F', '#FF3DCB', '#2257FF', '#FF6A00', '#FFE14D', '#9B7BFF'];
 export function neighbourhood(path) { const p = path.split('/'); return p.length > 2 ? p.slice(0, 2).join('/') : p.length === 2 ? p[0] : '.'; }
+
+// ---------- twin: which well-known codebase is shaped most like this one ----------
+// Compares an analysis with the atlas (site/atlas.json) on the things the engine measures:
+// shape, size, depth of the import chain, how much of the code and of the gravity the core holds,
+// how dominant the top file is, and which principles it is built on.
+export function twin(r, atlas, self = '') {
+  if (!r?.ok || !atlas?.length) return null;
+  const me = {
+    shape: r.shape.id, files: r.stats.files, depth: r.stats.chain / Math.log2(r.stats.files + 1),
+    code: r.stats.coreShareOfCode, grav: r.stats.coreShareOfGravity, top: r.ranked[0]?.weight || 0,
+    prin: new Set(r.principles.map((p) => p.id)),
+  };
+  let best = null;
+  for (const a of atlas) {
+    if (a.repo.toLowerCase() === String(self).toLowerCase()) continue;
+    const prin = new Set(a.principles.map((p) => p.id));
+    const shared = [...me.prin].filter((p) => prin.has(p));
+    const union = new Set([...me.prin, ...prin]).size || 1;
+    const d = (a.shape === me.shape ? 0 : 1.2)
+      + Math.abs(Math.log((a.files + 1) / (me.files + 1))) / 3
+      + Math.abs(a.chain / Math.log2(a.files + 1) - me.depth) / 2
+      + Math.abs(a.coreCode - me.code) * 2 + Math.abs(a.coreGravity - me.grav) * 2
+      + Math.abs((a.core[0]?.w || 0) - me.top) * 3
+      + 1.6 * (1 - shared.length / union);
+    if (!best || d < best.d) best = { repo: a.repo, d, sameShape: a.shape === me.shape, shared: a.principles.filter((p) => shared.includes(p.id)).map((p) => ({ id: p.id, title: p.t })) };
+  }
+  return best && { ...best, closeness: Math.max(0, Math.round(100 - best.d * 30)) };
+}
